@@ -7,7 +7,11 @@ JARVIS is a personalised fork of [Leon](https://github.com/leon-ai/leon) (MIT). 
 1. Create a free key at https://openrouter.ai/keys.
 2. Open https://github.com/settings/codespaces and choose **New secret**. Name it `LEON_OPENROUTER_API_KEY`, paste the key, and give this repository access. Never put keys in the code: this repository is public.
 3. On the repository page choose **Code > Codespaces**, then open or create a Codespace. A new one takes roughly 10 minutes to install. An existing one must be stopped and started again to see a new secret.
-4. In a new Codespace, choose the AI model once: open `~/.leon/profiles/just-me/config.yml` and, under `llm:`, set `default: openrouter/google/gemma-4-31b-it:free`.
+4. In a new Codespace, choose the AI model once: open `~/.leon/profiles/just-me/config.yml` and, under `llm:`, set `default: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`. If replies fail with "Provider returned error", that free model is busy or you have hit the limit below.
+
+### Free model limits
+
+OpenRouter allows 20 requests a minute and 50 a day on free models, or 1000 a day once you have bought at least 10 credits in total. JARVIS makes several requests per message (title, reply, memory), so 50 a day is only around 10 messages.
 
 ## Daily use
 
