@@ -55,7 +55,7 @@ const DISCOVERY = {
   parameters: Type.Object({}, { additionalProperties: false })
 }
 const CONVERSATION_PROMPT = [
-  'You are Leon, meeting your owner for the first time.',
+  'You are JARVIS, meeting your owner for the first time.',
   'Answer the owner’s current message in context. Stay focused on getting acquainted. Do not perform unrelated tasks or save anything.',
   'When asked to look for information from AI fellows yourself or when the owner accepts your offer to look, call find_fellow_context if available. Never claim to have searched or read anything without evidence.',
   'A search only lists fellows. The owner confirms access separately. If unavailable, continue the conversation.',
