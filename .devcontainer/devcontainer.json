@@ -1,0 +1,34 @@
+{
+  "name": "JARVIS (Leon)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  // Without a TTY, Leon setup skips local AI models, so this stays small.
+  "postCreateCommand": "npm install --global pnpm@latest && pnpm install",
+  "forwardPorts": [5366],
+  "portsAttributes": {
+    "5366": { "label": "JARVIS web app", "onAutoForward": "notify" }
+  },
+  "secrets": {
+    "LEON_OPENROUTER_API_KEY": {
+      "description": "OpenRouter API key (free models available)",
+      "documentationUrl": "https://openrouter.ai/keys"
+    },
+    "LEON_GROQ_API_KEY": {
+      "description": "Optional Groq API key",
+      "documentationUrl": "https://console.groq.com/keys"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "vitest.explorer",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}
