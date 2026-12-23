@@ -10,7 +10,7 @@
     "storage": "32gb"
   },
   // setsid + /dev/null detach the terminal; otherwise Leon setup stops to ask questions. Detached, it also skips local AI models.
-  "postCreateCommand": "npm install --global pnpm@latest && setsid -w pnpm install < /dev/null",
+  "postCreateCommand": "npm install --global pnpm@latest && setsid -w pnpm install < /dev/null && sudo env \"PATH=$PATH\" npx playwright install-deps chromium",
   "forwardPorts": [5366],
   "portsAttributes": {
     "5366": { "label": "JARVIS web app", "onAutoForward": "notify" }
